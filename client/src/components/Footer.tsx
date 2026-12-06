@@ -80,6 +80,9 @@ export function Footer() {
             <h4 className="font-heading font-bold text-gray-900 mb-4">More</h4>
             <ul className="space-y-2 text-sm">
               <li>
+                <a href="/blog" className="text-gray-500 hover:text-primary transition-colors">Blog</a>
+              </li>
+              <li>
                 <Link href="/about">
                   <span className="text-gray-500 hover:text-primary cursor-pointer transition-colors">About Max</span>
                 </Link>

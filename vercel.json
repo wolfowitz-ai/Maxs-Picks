@@ -6,6 +6,11 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/objects/(.*)", "destination": "/api" },
+    { "source": "/blog", "destination": "/api" },
+    { "source": "/blog/(.*)", "destination": "/api" },
+    { "source": "/sitemap.xml", "destination": "/api" },
+    { "source": "/robots.txt", "destination": "/api" },
+    { "source": "/([A-Za-z0-9-]{8,128}).txt", "destination": "/api" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

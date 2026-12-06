@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { Link, useParams, useLocation } from "wouter";
 import { ProductCard } from "@/components/ProductCard";
 import { Footer } from "@/components/Footer";
@@ -48,6 +49,12 @@ export default function Products() {
   const [showSearch, setShowSearch] = useState(false);
   const [layoutSettings, setLayoutSettings] = useState<LayoutSettings>(DEFAULT_LAYOUT);
   const { data: products, isLoading, error } = useProducts(resolvedCategory);
+  usePageMeta(
+    resolvedCategory === "All" ? "All of Max's favorite products" : `Max's favorite ${resolvedCategory.toLowerCase()}`,
+    resolvedCategory === "All"
+      ? "Every toy, treat, gear and grooming pick Max the Maltipoo loves, in one place."
+      : `The ${resolvedCategory.toLowerCase()} Max the Maltipoo actually loves, with his honest take on each one.`,
+  );
 
   useEffect(() => {
     setLayoutSettings(getLayoutSettings());
@@ -130,6 +137,9 @@ export default function Products() {
                 <Button variant="ghost" size="icon" onClick={() => setShowSearch(true)} data-testid="button-search-toggle">
                   <Search className="w-5 h-5" />
                 </Button>
+                <a href="/blog">
+                  <Button variant="ghost">Blog</Button>
+                </a>
                 <Link href="/about">
                   <Button variant="ghost">About Max</Button>
                 </Link>
@@ -162,6 +172,9 @@ export default function Products() {
                   <Link href="/">
                     <Button variant="ghost" className="w-full justify-start">Home</Button>
                   </Link>
+                  <a href="/blog">
+                    <Button variant="ghost" className="w-full justify-start">Blog</Button>
+                  </a>
                   <Link href="/about">
                     <Button variant="ghost" className="w-full justify-start">About Max</Button>
                   </Link>

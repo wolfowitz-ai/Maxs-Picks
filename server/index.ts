@@ -18,7 +18,8 @@ import { createApp, log } from "./app";
     {
       port,
       host: "0.0.0.0",
-      reusePort: true,
+      // Only Linux supports reusePort; elsewhere (Windows, macOS) listen fails with ENOTSUP.
+      ...(process.platform === "linux" ? { reusePort: true } : {}),
     },
     () => {
       log(`serving on port ${port}`);

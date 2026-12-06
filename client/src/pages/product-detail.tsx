@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { useParams, Link } from "wouter";
 import { useProduct, useCategories } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ export default function ProductDetail() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
+  usePageMeta(product?.title ?? null, product ? product.maxsTake || product.description : null);
 
   const getCategoryIcon = (categoryName: string) => {
     const category = categories?.find(c => c.name === categoryName);
@@ -72,6 +74,7 @@ export default function ProductDetail() {
           <div className="hidden md:flex items-center gap-4">
             <Link href="/" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Home</Link>
             <Link href="/products" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Categories</Link>
+            <a href="/blog" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Blog</a>
             <Link href="/about" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">About Max</Link>
             <Link href="/admin">
               <Button variant="ghost" size="icon" title="Admin">
@@ -91,6 +94,7 @@ export default function ProductDetail() {
                 <div className="flex flex-col gap-4 mt-8">
                   <Link href="/" className="text-lg font-medium">Home</Link>
                   <Link href="/products" className="text-lg font-medium">Categories</Link>
+                  <a href="/blog" className="text-lg font-medium">Blog</a>
                   <Link href="/about" className="text-lg font-medium">About Max</Link>
                   <Link href="/admin" className="text-lg font-medium flex items-center gap-2">
                     <Lock className="w-4 h-4" />

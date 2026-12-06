@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Heart, Bone, ArrowLeft, Instagram, PawPrint } from "lucide-react";
@@ -10,6 +11,7 @@ import { getSiteSettings, type SiteSettings } from "@/lib/siteSettings";
 
 export default function About() {
   const [siteSettings, setSiteSettings] = useState<SiteSettings>(getSiteSettings);
+  usePageMeta("About Max", "Meet Max the Maltipoo, the little dog who tests every toy, treat and gadget on Max's Picks.");
 
   useEffect(() => {
     const handleStorage = () => setSiteSettings(getSiteSettings());
