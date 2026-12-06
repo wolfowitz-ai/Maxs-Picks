@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { usePageMeta } from "@/lib/usePageMeta";
 import { Link } from "wouter";
 import { Hero } from "@/components/Hero";
 import { ProductCard } from "@/components/ProductCard";
@@ -41,6 +42,7 @@ export default function Home() {
   const [layoutSettings, setLayoutSettings] = useState<LayoutSettings>(DEFAULT_LAYOUT);
   const { data: products, isLoading, error } = useProducts(category);
   const { data: allFeaturedProducts } = useFeaturedProducts();
+  usePageMeta("Max's Picks", "Max the Maltipoo's favorite dog toys, treats, gear and grooming finds, each one tested by Max and his family.");
 
   useEffect(() => {
     setLayoutSettings(getLayoutSettings());
@@ -134,6 +136,7 @@ export default function Home() {
               <>
                 <a href="/" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Home</a>
                 <a href="/products" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Categories</a>
+                <a href="/blog" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">Blog</a>
                 <a href="/about" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">About Max</a>
                 <Button variant="ghost" size="icon" onClick={() => setShowSearch(true)} data-testid="button-search">
                   <Search className="w-4 h-4" />
@@ -164,6 +167,7 @@ export default function Home() {
                 <div className="flex flex-col gap-4 mt-8">
                   <a href="/" className="text-lg font-medium">Home</a>
                   <a href="/products" className="text-lg font-medium">Categories</a>
+                  <a href="/blog" className="text-lg font-medium">Blog</a>
                   <a href="/about" className="text-lg font-medium">About Max</a>
                   <a href="/admin" className="text-lg font-medium flex items-center gap-2">
                     <Lock className="w-4 h-4" />

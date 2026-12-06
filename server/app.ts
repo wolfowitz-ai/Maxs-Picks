@@ -1,6 +1,7 @@
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import path from "path";
 import { registerRoutes } from "./routes";
+import { registerBlog } from "./blog";
 
 declare module "http" {
   interface IncomingMessage {
@@ -72,6 +73,7 @@ export async function createApp(): Promise<Express> {
   }
 
   await registerRoutes(app);
+  registerBlog(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
